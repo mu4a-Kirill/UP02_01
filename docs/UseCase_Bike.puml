@@ -1,0 +1,84 @@
+@startuml
+left to right direction
+title Диаграмма прецедентов приложения UP02_01_Bike
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam usecase {
+    BackgroundColor #F5F3FB
+    BorderColor #483D8B
+    ArrowColor #483D8B
+    FontName Arial
+    FontSize 13
+}
+skinparam actor {
+    BorderColor #4B0082
+    FontName Arial
+    FontSize 14
+}
+
+actor "Гость" as Guest
+actor "Авторизованный\nклиент" as Client
+actor "Менеджер" as Manager
+actor "Администратор" as Admin
+
+rectangle "UP02_01_Bike — продажа велосипедов" {
+    usecase "Гостевой вход" as GuestLogin
+    usecase "Авторизация" as Login
+    usecase "Выход из\nучётной записи" as Logout
+    usecase "Просмотр\nсписка товаров" as ViewProducts
+
+    usecase "Поиск товаров" as Search
+    usecase "Сортировка товаров" as Sort
+    usecase "Фильтрация товаров" as Filter
+    usecase "Просмотр заказов" as ViewOrders
+
+    usecase "Добавление товара" as AddProduct
+    usecase "Редактирование товара" as EditProduct
+    usecase "Удаление товара" as DeleteProduct
+
+    usecase "Добавление заказа" as AddOrder
+    usecase "Редактирование заказа" as EditOrder
+    usecase "Удаление заказа" as DeleteOrder
+}
+
+Guest --> GuestLogin
+Guest --> ViewProducts
+
+Client --> Login
+Client --> Logout
+Client --> ViewProducts
+
+Manager --> Login
+Manager --> Logout
+Manager --> ViewProducts
+Manager --> Search
+Manager --> Sort
+Manager --> Filter
+Manager --> ViewOrders
+
+Admin --> Login
+Admin --> Logout
+Admin --> ViewProducts
+Admin --> Search
+Admin --> Sort
+Admin --> Filter
+Admin --> ViewOrders
+Admin --> AddProduct
+Admin --> EditProduct
+Admin --> DeleteProduct
+Admin --> AddOrder
+Admin --> EditOrder
+Admin --> DeleteOrder
+
+Search ..> ViewProducts : <<include>>
+Sort ..> ViewProducts : <<include>>
+Filter ..> ViewProducts : <<include>>
+AddProduct ..> ViewProducts : <<include>>
+EditProduct ..> ViewProducts : <<include>>
+DeleteProduct ..> ViewProducts : <<include>>
+AddOrder ..> ViewOrders : <<include>>
+EditOrder ..> ViewOrders : <<include>>
+DeleteOrder ..> ViewOrders : <<include>>
+
+@enduml
