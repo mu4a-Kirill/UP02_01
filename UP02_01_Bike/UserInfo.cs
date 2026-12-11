@@ -6,7 +6,7 @@ namespace UP02_01_Bike
     public static class UserInfo
     {
         /// <summary>
-        /// Текущий пользователь или <c>null</c> для гостя.
+        /// Текущий пользователь.
         /// </summary>
         public static User curUser { get; set; }
 

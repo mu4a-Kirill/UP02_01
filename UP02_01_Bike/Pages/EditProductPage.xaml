@@ -15,8 +15,10 @@
             </StackPanel>
 
             <StackPanel Grid.Column="1">
-                <TextBlock Text="ID товара"/>
-                <TextBox x:Name="ProductIdTextBox" IsReadOnly="True"/>
+                <StackPanel x:Name="ProductIdPanel">
+                    <TextBlock Text="ID товара"/>
+                    <TextBox x:Name="ProductIdTextBox" IsReadOnly="True"/>
+                </StackPanel>
 
                 <TextBlock Text="Артикул *"/>
                 <TextBox x:Name="ArticleTextBox" MaxLength="50"/>

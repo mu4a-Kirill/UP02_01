@@ -27,12 +27,12 @@ namespace UP02_01_Bike.Pages
             InitializeComponent();
             _product = product;
             _originalPhotoPath = product?.PhotoPath;
+            ProductIdPanel.Visibility = product == null ? Visibility.Collapsed : Visibility.Visible;
             LoadCatalogs();
 
             if (_product == null)
             {
                 Title = "Добавление товара";
-                ProductIdTextBox.Text = "Назначается автоматически";
                 PriceTextBox.Text = "0";
                 StockQuantityTextBox.Text = "0";
                 DiscountTextBox.Text = "0";
