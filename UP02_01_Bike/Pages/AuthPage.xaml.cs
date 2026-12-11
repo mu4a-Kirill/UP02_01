@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data.Entity;
 using System.Linq;
 using System.Windows;
@@ -11,59 +11,51 @@ namespace UP02_01_Bike.Pages
     /// </summary>
     public partial class AuthPage : Page
     {
-        /// <summary>Инициализирует страницу авторизации.</summary>
+        /// <summary>
+        /// Инициализирует страницу авторизации.
+        /// </summary>
         public AuthPage()
         {
             InitializeComponent();
         }
 
-        private void LoginButton_Click(
-            object sender, RoutedEventArgs e)
+        private void LoginButton_Click(object sender, RoutedEventArgs e)
         {
             string login = LoginTextBox.Text.Trim();
             string password = PasswordBox.Password;
 
-            if (string.IsNullOrWhiteSpace(login) ||
-                string.IsNullOrWhiteSpace(password))
+            if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(password))
             {
-                MessageHelper.Warning("Введите логин и пароль.");
+                MBHelper.ShowWarning("Введите логин и пароль.");
                 return;
             }
 
             try
             {
-                using (UP02_01_BikeDBEntities db = AppDb.CreateContext())
+                User user = Core.context.Users
+                    .Include(u => u.Role)
+                    .FirstOrDefault(u => u.Login == login && u.Password == password);
+
+                if (user == null)
                 {
-                    User user = db.Users
-                        .Include(u => u.Role)
-                        .FirstOrDefault(u =>
-                            u.Login == login &&
-                            u.Password == password);
-
-                    if (user == null)
-                    {
-                        MessageHelper.Warning(
-                            "Пользователь с такими данными не найден. " +
-                            "Проверьте логин и пароль.");
-                        return;
-                    }
-
-                    CurrentUser.SignIn(user);
-                    NavigationService?.Navigate(new ProductsPage());
+                    MBHelper.ShowWarning("Пользователь с такими данными не найден. Проверьте логин и пароль.");
+                    return;
                 }
+
+                UserInfo.curUser = user;
+                UserInfo.isAuth = true;
+                NavigationService?.Navigate(new ProductsPage());
             }
             catch (Exception ex)
             {
-                MessageHelper.Error(
-                    "Не удалось подключиться к базе данных.\n" +
-                    ex.GetBaseException().Message);
+                MBHelper.ShowError("Не удалось подключиться к базе данных.\n" + ex.GetBaseException().Message);
             }
         }
 
-        private void GuestButton_Click(
-            object sender, RoutedEventArgs e)
+        private void GuestButton_Click(object sender, RoutedEventArgs e)
         {
-            CurrentUser.SignOut();
+            UserInfo.curUser = null;
+            UserInfo.isAuth = false;
             NavigationService?.Navigate(new ProductsPage());
         }
     }
