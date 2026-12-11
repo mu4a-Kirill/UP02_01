@@ -13,12 +13,13 @@
 - `UP02_01_Toys/` — исходный код WPF-приложения, модель Entity Framework, страницы и ресурсы.
 - `UP02_01_Toys/images/` — фотографии товаров, логотип, значок и изображение-заглушка.
 - `UP02_01_Toys/bin/Release/` — исполняемый файл и необходимые библиотеки Entity Framework.
-- `db/schema.sql` — скрипт создания и заполнения базы данных `UP02_01_ToysDB`.
+- `db/schema.sql` — скрипт создания и заполнения базы данных `UP02_01_ToysDB`, экспортированный из SSMS.
+- `db/UP02_01_ToysDB.bak` — полная резервная копия базы данных.
 - `docs/ТестовыеСценарии_toys.docx` — восемь тестовых сценариев, по два для каждой роли.
 
 ## Запуск
 
-1. Выполнить `db/schema.sql` в SQL Server Management Studio.
+1. Выполнить `db/schema.sql` в SQL Server Management Studio или восстановить базу данных из `db/UP02_01_ToysDB.bak`.
 2. Проверить строку подключения `Entities` в `UP02_01_Toys/App.config`.
 3. Открыть `UP02_01_Toys.slnx` в Visual Studio и собрать проект либо запустить `UP02_01_Toys/bin/Release/UP02_01_Toys.exe` на компьютере с .NET Framework 4.8.
 
