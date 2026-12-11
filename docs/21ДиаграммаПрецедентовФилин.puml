@@ -1,0 +1,68 @@
+@startuml
+left to right direction
+title Диаграмма прецедентов приложения UP02_01_Bike
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam monochrome true
+skinparam linetype ortho
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam nodesep 45
+skinparam ranksep 65
+skinparam usecase {
+    BackgroundColor #FFFFFF
+    BorderColor #000000
+    ArrowColor #000000
+    FontColor #000000
+    FontName Arial
+    FontSize 13
+}
+skinparam actor {
+    BorderColor #000000
+    FontColor #000000
+    FontName Arial
+    FontSize 13
+}
+
+actor "Гость" as Guest
+actor "Клиент" as Client
+actor "Менеджер" as Manager
+actor "Администратор" as Admin
+
+rectangle "Информационная система\n«Магазин велосипедов»" {
+    usecase "Гостевой вход" as GuestLogin
+    usecase "Авторизация" as Login
+    usecase "Просмотр\nсписка товаров" as ViewProducts
+
+    usecase "Поиск товаров" as Search
+    usecase "Фильтрация\nпо скидке" as Filter
+    usecase "Сортировка\nпо цене" as Sort
+    usecase "Просмотр заказов" as ViewOrders
+
+    usecase "Добавление, изменение\nи удаление товаров" as ManageProducts
+    usecase "Добавление, изменение\nи удаление заказов" as ManageOrders
+}
+
+Guest --> GuestLogin
+Guest --> ViewProducts
+
+Client --> Login
+Client --> ViewProducts
+
+Manager --|> Client
+Admin --|> Manager
+
+Manager --> Search
+Manager --> Filter
+Manager --> Sort
+Manager --> ViewOrders
+
+Admin --> ManageProducts
+Admin --> ManageOrders
+
+Search ..> ViewProducts : <<extend>>
+Filter ..> ViewProducts : <<extend>>
+Sort ..> ViewProducts : <<extend>>
+
+@enduml
