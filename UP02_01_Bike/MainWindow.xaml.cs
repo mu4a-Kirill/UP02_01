@@ -1,28 +1,78 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
-using System.Windows.Shapes;
+using UP02_01_Bike.Pages;
 
 namespace UP02_01_Bike
 {
     /// <summary>
-    /// Логика взаимодействия для MainWindow.xaml
+    /// Главное окно и общая навигация приложения.
     /// </summary>
     public partial class MainWindow : Window
     {
+        /// <summary>Инициализирует главное окно.</summary>
         public MainWindow()
         {
             InitializeComponent();
+        }
+
+        private void MainFrame_Navigated(
+            object sender, NavigationEventArgs e)
+        {
+            Page currentPage = MainFrame.Content as Page;
+
+            if (currentPage == null)
+                return;
+
+            Title = currentPage.Title;
+
+            bool isAuthorization = currentPage is AuthPage;
+            NavigationPanel.Visibility = isAuthorization
+                ? Visibility.Collapsed
+                : Visibility.Visible;
+
+            FullNameTextBlock.Text = isAuthorization
+                ? string.Empty
+                : CurrentUser.User?.FullName ?? "Гость";
+
+            OrdersButton.Visibility =
+                !isAuthorization && CurrentUser.CanViewOrders
+                    ? Visibility.Visible
+                    : Visibility.Collapsed;
+        }
+
+        private void BackButton_Click(
+            object sender, RoutedEventArgs e)
+        {
+            if (MainFrame.CanGoBack)
+                MainFrame.GoBack();
+        }
+
+        private void OrdersButton_Click(
+            object sender, RoutedEventArgs e)
+        {
+            if (CurrentUser.CanViewOrders)
+                MainFrame.Navigate(new OrdersPage());
+        }
+
+        private void LogoutButton_Click(
+            object sender, RoutedEventArgs e)
+        {
+            CurrentUser.SignOut();
+            MainFrame.Navigate(new AuthPage());
+        }
+
+        private void Window_Closing(
+            object sender, CancelEventArgs e)
+        {
+            MessageBoxResult result = MessageBox.Show(
+                "Закрыть приложение?",
+                "Подтверждение",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            e.Cancel = result != MessageBoxResult.Yes;
         }
     }
 }
